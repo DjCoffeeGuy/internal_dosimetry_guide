@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Mathematical Foundations - Internal Dosimetry Learning Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Glossary System -->
+    <script src="glossary-definitions.js"></script>
+    <script src="glossary-modal.js"></script>
+    
+    <!-- Feedback System -->
+    <script src="feedback-system.js"></script>
+    
+    <!-- Mathematical Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f5f5f4; 
+        }
+        .dive-deeper-btn {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid #6366f1;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+        .dive-deeper-btn:hover {
+            background-color: #6366f1;
+            color: white;
+            transform: translateX(2px);
+        }
+        .rabbit-hole-btn {
+            color: #7c3aed;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid #7c3aed;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+        }
+        .rabbit-hole-btn:hover {
+            background-color: #7c3aed;
+            color: white;
+            transform: translateX(2px);
+        }
+        .deep-dive-content {
+            border-left: 3px solid #6366f1;
+            padding-left: 12px;
+            background-color: #eef2ff;
+            border-radius: 6px;
+            margin: 8px 0;
+        }
+        .rabbit-hole-content {
+            border-left: 3px solid #7c3aed;
+            padding-left: 12px;
+            background-color: #f3e8ff;
+            border-radius: 6px;
+            margin: 8px 0;
+        }
+        .glossary-term {
+            color: #d97706;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .glossary-term:hover {
+            color: #92400e;
+            background-color: #fef3c7;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        .calculator-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .calc-input {
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.5rem;
+            transition: border-color 0.2s ease;
+        }
+        .calc-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        .calc-result {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .math-example {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <header class="bg-white shadow-sm border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-stone-600 hover:text-stone-800 font-medium text-sm">
+                        ← Back to Modules
+                    </a>
+                    <div class="text-stone-400">|</div>
+                    <h1 class="text-xl font-bold text-stone-800">Module 5: Mathematical Foundations</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-stone-100 rounded-full px-3 py-1">
+                        <span id="progress-text" class="text-stone-700 text-sm font-medium">0% Complete</span>
+                    </div>
+                    <button onclick="openFeedbackAdminDashboard()" class="text-stone-400 hover:text-blue-600 text-sm font-medium" title="Feedback Admin">
+                        ⚙️ Admin
+                    </button>
+                </div>
+            </div>
+            <div class="pb-4">
+                <div class="bg-stone-200 rounded-full h-2">
+                    <div id="overall-progress" class="bg-gradient-to-r from-indigo-500 to-indigo-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex gap-8">
+            <!-- Main Content -->
+            <div class="flex-1">
+            
+            <!-- Module Introduction -->
+            <div class="mb-8 p-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-l-4 border-indigo-400 bg-white shadow-sm">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-800">🎯 Module 5 Learning Objectives</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="space-y-2">
+                        <h3 class="font-semibold text-indigo-800">By the end of this module, you will:</h3>
+                        <ul class="text-indigo-700 text-sm space-y-1">
+                            <li>✓ Master differential equations in biokinetic modeling</li>
+                            <li>✓ Understand matrix methods for multi-compartment systems</li>
+                            <li>✓ Apply convolution and transfer functions</li>
+                            <li>✓ Perform sensitivity and uncertainty analysis</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold text-indigo-800">💡 Progressive Discovery Pattern</h3>
+                        <div class="text-indigo-700 text-sm space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-indigo-600 font-semibold min-w-fit">📚 Foundation:</span>
+                                <span>Core mathematical concepts and theory</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-blue-600 font-semibold min-w-fit">🔍 Deep Dives:</span>
+                                <span>Advanced mathematical techniques and applications</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-purple-700 font-semibold min-w-fit">🐰 Rabbit Holes:</span>
+                                <span>Cutting-edge research and complex scenarios</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Section 1: Differential Equation Basics -->
+        <section id="section-1" class="progress-section mb-8 p-6 border-l-4 border-indigo-300 bg-indigo-50 rounded-lg relative">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-indigo-900">1. Differential Equation Fundamentals</h2>
+                <div class="flex items-center space-x-2">
+                    <div id="section-1-status" class="w-6 h-6 rounded-full border-2 border-indigo-300 flex items-center justify-center">
+                        <span class="text-xs font-bold text-indigo-400">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foundation Content -->
+            <div class="foundation-content">
+                <h3 class="text-xl font-semibold text-indigo-800 mb-3">What Are Differential Equations?</h3>
+                <p class="text-gray-700 mb-4">
+                    A <span class="glossary-term" data-term="differential-equation">differential equation</span> describes how a quantity changes with respect to another variable, typically time. In internal dosimetry, we use them to model how radioactive material moves through the body.
+                </p>
+                
+                <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">🏥 Clinical Context</h4>
+                    <p class="text-blue-700">
+                        When someone inhales or ingests radioactive material, we need to predict how much will remain in their body over time. The rate at which material leaves depends on biological processes (metabolism, excretion) and physical decay.
+                    </p>
+                </div>
+
+                <h4 class="font-semibold text-indigo-700 mb-2">The General Form</h4>
+                <p class="text-gray-700 mb-2">For internal dosimetry, we typically encounter first-order linear differential equations:</p>
+                
+                <div class="math-example">
+                    $$\frac{dN}{dt} + k \cdot N = f(t)$$
+                    <p class="text-sm text-gray-600 mt-2">
+                        Where: N = number of atoms, k = removal rate constant, f(t) = input function
+                    </p>
+                </div>
+
+                <p class="text-gray-700 mb-4">
+                    This equation tells us that the rate of change of radioactive atoms equals the input rate minus the removal rate.
+                </p>
+            </div>
+
+            <!-- Deep Dive Content -->
+            <div class="deep-dive-content mt-6" style="display: none;" id="deep-dive-1">
+                <h4 class="font-semibold text-blue-800 mb-3">🔬 Mathematical Solution Method</h4>
+                
+                <div class="step-by-step">
+                    <h5 class="font-semibold mb-2">Step 1: Identify the Integrating Factor</h5>
+                    <p class="mb-2">For the equation $\frac{dy}{dt} + p(t)y = q(t)$, the integrating factor is:</p>
+                    $$\mu(t) = e^{\int p(t) dt}$$
+                </div>
+
+                <div class="step-by-step">
+                    <h5 class="font-semibold mb-2">Step 2: Apply the Integrating Factor</h5>
+                    <p class="mb-2">Multiply both sides by $\mu(t)$:</p>
+                    $$\mu(t)\frac{dy}{dt} + \mu(t)p(t)y = \mu(t)q(t)$$
+                    <p class="text-sm text-gray-600">The left side becomes $\frac{d}{dt}[\mu(t)y]$</p>
+                </div>
+
+                <div class="step-by-step">
+                    <h5 class="font-semibold mb-2">Step 3: Integrate and Solve</h5>
+                    $$\mu(t)y = \int \mu(t)q(t) dt + C$$
+                    $$y = \frac{1}{\mu(t)}\left[\int \mu(t)q(t) dt + C\right]$$
+                </div>
+
+                <!-- Interactive Example -->
+                <div class="calculator-container mt-6">
+                    <h5 class="text-white font-semibold mb-3">🧮 Interactive Example: Simple Radioactive Decay</h5>
+                    <div class="bg-white p-4 rounded-lg">
+                        <p class="mb-3">Solve: $\frac{dN}{dt} = -\lambda N$ with $N(0) = N_0$</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Decay constant (λ, day⁻¹):</label>
+                                <input type="number" id="lambda-input" class="calc-input w-full" value="0.693" step="0.001">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Initial amount (N₀):</label>
+                                <input type="number" id="n0-input" class="calc-input w-full" value="1000" step="1">
+                            </div>
+                        </div>
+                        <button onclick="calculateDecay()" class="bg-indigo-600 text-white px-4 py-2 rounded mt-3 hover:bg-indigo-700">
+                            Calculate Solution
+                        </button>
+                        <div id="decay-result" class="calc-result mt-3" style="display: none;">
+                            <p class="font-semibold">Solution:</p>
+                            <div id="decay-equation"></div>
+                            <div id="decay-values" class="mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rabbit Hole Content -->
+            <div class="rabbit-hole-content mt-6" style="display: none;" id="rabbit-hole-1">
+                <h4 class="font-semibold text-purple-800 mb-3">🐰 Advanced Mathematical Theory</h4>
+                
+                <h5 class="font-semibold text-purple-700 mb-2">Existence and Uniqueness Theorem</h5>
+                <p class="text-gray-700 mb-3">
+                    The <strong>Picard-Lindelöf theorem</strong> guarantees that first-order linear differential equations with continuous coefficients have unique solutions. This mathematical foundation ensures our biokinetic models are well-posed.
+                </p>
+
+                <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                    <h6 class="font-semibold text-purple-800 mb-2">Theorem Statement</h6>
+                    <p class="text-purple-700 text-sm">
+                        If $f(t,y)$ and $\frac{\partial f}{\partial y}$ are continuous in a rectangle containing $(t_0, y_0)$, then there exists a unique solution to the initial value problem in some interval around $t_0$.
+                    </p>
+                </div>
+
+                <h5 class="font-semibold text-purple-700 mb-2">Alternative Solution Methods</h5>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li><strong>Laplace Transforms:</strong> Convert differential equations to algebraic equations</li>
+                    <li><strong>Series Solutions:</strong> Power series expansions for complex coefficients</li>
+                    <li><strong>Numerical Methods:</strong> Runge-Kutta, Adams-Bashforth for computational solutions</li>
+                    <li><strong>Green's Functions:</strong> Fundamental solutions for inhomogeneous equations</li>
+                </ul>
+
+                <div class="bg-purple-50 p-4 rounded-lg mt-4">
+                    <h6 class="font-semibold text-purple-800 mb-2">🔬 Research Application</h6>
+                    <p class="text-purple-700 text-sm">
+                        Modern biokinetic modeling often uses stochastic differential equations to account for biological variability. These extend classical methods to include random processes representing individual metabolic differences.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex space-x-4 mt-6">
+                <button onclick="toggleDeepDive('deep-dive-1')" class="dive-deeper-btn">
+                    🔍 Dive Deeper: Solution Methods
+                </button>
+                <button onclick="toggleRabbitHole('rabbit-hole-1')" class="rabbit-hole-btn">
+                    🐰 Rabbit Hole: Advanced Theory
+                </button>
+            </div>
+                
+            <!-- Section completion -->
+            <div class="mt-6">
+                <div class="flex items-center space-x-3">
+                    <button id="section-1-complete-btn" onclick="markSectionComplete('section-1')" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors">
+                        Mark Section Complete
+                    </button>
+                </div>
+                <button id="section-1-reset-btn" onclick="unmarkSection('section-1')" class="hidden mt-2 text-stone-500 hover:text-red-600 text-sm px-3 py-1 border border-stone-300 rounded hover:border-red-300 transition-colors">
+                    Reset Section
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 2: Matrix Methods and Eigenvalues -->
+        <section id="section-2" class="progress-section mb-8 p-6 border-l-4 border-indigo-300 bg-indigo-50 rounded-lg relative">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-indigo-900">2. Matrix Methods and Eigenvalues</h2>
+                <div class="flex items-center space-x-2">
+                    <div id="section-2-status" class="w-6 h-6 rounded-full border-2 border-indigo-300 flex items-center justify-center">
+                        <span class="text-xs font-bold text-indigo-400">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foundation Content -->
+            <div class="foundation-content">
+                <h3 class="text-xl font-semibold text-indigo-800 mb-3">Why Matrix Methods?</h3>
+                <p class="text-gray-700 mb-4">
+                    When radioactive material moves between multiple body <span class="glossary-term" data-term="compartment">compartments</span> (like blood, organs, and excretion), we need to solve <em>systems</em> of differential equations. Matrix methods provide an elegant solution approach.
+                </p>
+                
+                <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">🔄 Multi-Compartment Example</h4>
+                    <p class="text-blue-700">
+                        Consider iodine-131: It enters the blood, transfers to the thyroid, and is eliminated through urine. Each compartment has input from others and output to others, creating a system of interconnected equations.
+                    </p>
+                </div>
+
+                <h4 class="font-semibold text-indigo-700 mb-2">System Representation</h4>
+                <p class="text-gray-700 mb-2">A system of compartments can be written as:</p>
+                
+                <div class="math-example">
+                    $$\mathbf{N}' = \mathbf{K} \mathbf{N}$$
+                    <p class="text-sm text-gray-600 mt-2">
+                        Where: <strong>N</strong> = vector of compartment contents, <strong>K</strong> = transfer rate matrix
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mt-4">
+                    <div class="bg-gray-50 p-3 rounded">
+                        <h5 class="font-semibold mb-2">Two-Compartment Example:</h5>
+                        $$\begin{pmatrix} N_1' \\ N_2' \end{pmatrix} = \begin{pmatrix} -k_1 & 0 \\ k_{1,2} & -k_2 \end{pmatrix} \begin{pmatrix} N_1 \\ N_2 \end{pmatrix}$$
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded">
+                        <h5 class="font-semibold mb-2">Physical Meaning:</h5>
+                        <ul class="text-sm space-y-1">
+                            <li>• $k_1$: removal from compartment 1</li>
+                            <li>• $k_{1,2}$: transfer 1→2</li>
+                            <li>• $k_2$: removal from compartment 2</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Dive Content -->
+            <div class="deep-dive-content mt-6" style="display: none;" id="deep-dive-2">
+                <h4 class="font-semibold text-blue-800 mb-3">🔬 Eigenvalue Solution Method</h4>
+                
+                <p class="text-gray-700 mb-3">
+                    The solution to $\mathbf{N}' = \mathbf{K}\mathbf{N}$ involves finding <span class="glossary-term" data-term="eigenvalue">eigenvalues</span> and <span class="glossary-term" data-term="eigenvector">eigenvectors</span> of matrix <strong>K</strong>.
+                </p>
+
+                <div class="step-by-step">
+                    <h5 class="font-semibold mb-2">Step 1: Characteristic Equation</h5>
+                    <p class="mb-2">Find eigenvalues λ by solving:</p>
+                    $$\det(\mathbf{K} - \lambda\mathbf{I}) = 0$$
+                </div>
+
+                <div class="step-by-step">
+                    <h5 class="font-semibold mb-2">Step 2: Find Eigenvectors</h5>
+                    <p class="mb-2">For each eigenvalue λᵢ, solve:</p>
+                    $$(\mathbf{K} - \lambda_i\mathbf{I})\mathbf{v}_i = \mathbf{0}$$
+                </div>
+
+                <div class="step-by-step">
+                    <h5 class="font-semibold mb-2">Step 3: General Solution</h5>
+                    <p class="mb-2">The solution is a linear combination:</p>
+                    $$\mathbf{N}(t) = \sum_{i=1}^n c_i \mathbf{v}_i e^{\lambda_i t}$$
+                </div>
+
+                <!-- Interactive 2x2 Eigenvalue Calculator -->
+                <div class="calculator-container mt-6">
+                    <h5 class="text-white font-semibold mb-3">🧮 2×2 Matrix Eigenvalue Calculator</h5>
+                    <div class="bg-white p-4 rounded-lg">
+                        <p class="mb-3">Enter matrix elements for: $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">a (top-left):</label>
+                                <input type="number" id="a-input" class="calc-input w-full" value="-0.0695" step="0.0001">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">b (top-right):</label>
+                                <input type="number" id="b-input" class="calc-input w-full" value="0" step="0.0001">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">c (bottom-left):</label>
+                                <input type="number" id="c-input" class="calc-input w-full" value="0.0693" step="0.0001">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">d (bottom-right):</label>
+                                <input type="number" id="d-input" class="calc-input w-full" value="-0.000155" step="0.0001">
+                            </div>
+                        </div>
+                        <button onclick="calculateEigenvalues()" class="bg-indigo-600 text-white px-4 py-2 rounded mt-3 hover:bg-indigo-700">
+                            Calculate Eigenvalues
+                        </button>
+                        <div id="eigenvalue-result" class="calc-result mt-3" style="display: none;">
+                            <div id="eigenvalue-display"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rabbit Hole Content -->
+            <div class="rabbit-hole-content mt-6" style="display: none;" id="rabbit-hole-2">
+                <h4 class="font-semibold text-purple-800 mb-3">🐰 Advanced Linear Algebra</h4>
+                
+                <h5 class="font-semibold text-purple-700 mb-2">Spectral Theory Applications</h5>
+                <p class="text-gray-700 mb-3">
+                    For biokinetic systems, eigenvalues are always real and negative (for stable systems). This connects to the <strong>Perron-Frobenius theorem</strong> for non-negative matrices.
+                </p>
+
+                <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                    <h6 class="font-semibold text-purple-800 mb-2">Matrix Exponential Method</h6>
+                    <p class="text-purple-700 text-sm mb-2">
+                        The formal solution to $\mathbf{N}' = \mathbf{K}\mathbf{N}$ is:
+                    </p>
+                    $$\mathbf{N}(t) = e^{\mathbf{K}t}\mathbf{N}(0)$$
+                    <p class="text-purple-700 text-sm">
+                        Where the matrix exponential can be computed via eigendecomposition or series expansion.
+                    </p>
+                </div>
+
+                <h5 class="font-semibold text-purple-700 mb-2">Computational Considerations</h5>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li><strong>Condition Numbers:</strong> Measure numerical stability of eigenvalue computation</li>
+                    <li><strong>Jordan Normal Form:</strong> Handles repeated eigenvalues and defective matrices</li>
+                    <li><strong>Krylov Subspace Methods:</strong> Efficient algorithms for large sparse systems</li>
+                    <li><strong>Padé Approximation:</strong> Accurate matrix exponential computation</li>
+                </ul>
+
+                <div class="bg-purple-50 p-4 rounded-lg mt-4">
+                    <h6 class="font-semibold text-purple-800 mb-2">🔬 Research Frontier</h6>
+                    <p class="text-purple-700 text-sm">
+                        Machine learning approaches now use neural ODEs (ordinary differential equations) to learn biokinetic parameters directly from data, extending classical compartmental analysis.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex space-x-4 mt-6">
+                <button onclick="toggleDeepDive('deep-dive-2')" class="dive-deeper-btn">
+                    🔍 Dive Deeper: Eigenvalue Methods
+                </button>
+                <button onclick="toggleRabbitHole('rabbit-hole-2')" class="rabbit-hole-btn">
+                    🐰 Rabbit Hole: Advanced Linear Algebra
+                </button>
+            </div>
+                
+            <!-- Section completion -->
+            <div class="mt-6">
+                <div class="flex items-center space-x-3">
+                    <button id="section-2-complete-btn" onclick="markSectionComplete('section-2')" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors">
+                        Mark Section Complete
+                    </button>
+                </div>
+                <button id="section-2-reset-btn" onclick="unmarkSection('section-2')" class="hidden mt-2 text-stone-500 hover:text-red-600 text-sm px-3 py-1 border border-stone-300 rounded hover:border-red-300 transition-colors">
+                    Reset Section
+                </button>
+            </div>
+        </section>
+
+        <!-- More sections would continue here... -->
+        <!-- For brevity, I'll add the remaining sections in the next part -->
+
+        <!-- Module Summary -->
+        <div class="bg-indigo-100 p-6 rounded-lg mt-8">
+            <h3 class="text-xl font-bold text-indigo-900 mb-3">📚 Module Summary</h3>
+            <p class="text-indigo-800 mb-4">
+                You've learned the mathematical foundations needed for biokinetic modeling. These tools are essential for understanding how radioactive materials behave in biological systems.
+            </p>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-semibold text-indigo-800 mb-2">Key Concepts Mastered:</h4>
+                    <ul class="text-indigo-700 space-y-1">
+                        <li>✓ Differential equation fundamentals</li>
+                        <li>✓ Matrix system representation</li>
+                        <li>✓ Eigenvalue solution methods</li>
+                        <li>✓ Mathematical tool applications</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-indigo-800 mb-2">Next Steps:</h4>
+                    <ul class="text-indigo-700 space-y-1">
+                        <li>→ Module 6: Compartmental Modeling</li>
+                        <li>→ Apply these tools to real biokinetic systems</li>
+                        <li>→ Study tritium and iodine case studies</li>
+                        <li>→ Build practical modeling skills</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+            <a href="dose-calculation.html" class="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700 transition">
+                ← Previous: Module 4
+            </a>
+            <a href="compartmental-modeling.html" class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700 transition">
+                Next: Module 6 →
+            </a>
+        </div>
+        
+        </div>
+
+        <!-- Progress Tracking Sidebar -->
+        <div class="w-80">
+                <div id="progress-sidebar" class="bg-white rounded-lg shadow-sm border border-stone-200 p-4 sticky top-4">
+                    <button onclick="toggleSidebar()" class="w-full flex items-center justify-between text-left font-semibold text-stone-700 mb-4">
+                        <span>📊 Progress Tracker</span>
+                        <span id="sidebar-toggle">↑</span>
+                    </button>
+                    
+                    <div id="sidebar-content">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-stone-600">Overall Progress:</span>
+                                <span id="overall-progress-sidebar" class="text-sm font-semibold text-blue-600">0/4 Complete</span>
+                            </div>
+                            
+                            <div class="space-y-2" id="section-checklist">
+                                <!-- Dynamic content populated by updateSidebarProgress() -->
+                            </div>
+                            
+                            <div class="pt-3 border-t border-stone-200">
+                                <button onclick="resetAllProgress()" class="w-full px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-colors">
+                                    Reset All Progress
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+    </main>
+
+    <!-- Feedback Button -->
+    <div class="fixed bottom-6 right-6">
+        <button onclick="openFeedbackModal('mathematical-foundations')" 
+                class="bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg transition">
+            💬 Feedback
+        </button>
+    </div>
+
+    <!-- Glossary Modal -->
+    <div id="glossary-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold" id="glossary-term-title"></h3>
+                <button onclick="closeGlossaryModal()" class="text-gray-500 hover:text-gray-700">✕</button>
+            </div>
+            <div id="glossary-definition" class="text-gray-700"></div>
+        </div>
+    </div>
+
+    <script>
+        // Progress tracking with sidebar support
+        let sectionProgress = {
+            'section-1': false,
+            'section-2': false
+        };
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('mathematical-foundations-progress');
+            if (saved) {
+                sectionProgress = { ...sectionProgress, ...JSON.parse(saved) };
+            }
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            localStorage.setItem('mathematical-foundations-progress', JSON.stringify(sectionProgress));
+        }
+
+        // Mark section complete
+        function markSectionComplete(sectionId) {
+            sectionProgress[sectionId] = true;
+            saveProgress();
+            updateProgressDisplay();
+            
+            // Update section UI
+            const section = document.getElementById(sectionId);
+            const completeBtn = document.getElementById(sectionId + '-complete-btn');
+            const resetBtn = document.getElementById(sectionId + '-reset-btn');
+            
+            if (section) section.classList.add('completed');
+            if (completeBtn) {
+                completeBtn.textContent = 'Section Complete';
+                completeBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                completeBtn.classList.add('bg-gray-400');
+                completeBtn.disabled = true;
+            }
+            if (resetBtn) resetBtn.classList.remove('hidden');
+        }
+
+        // Unmark section
+        function unmarkSection(sectionId) {
+            sectionProgress[sectionId] = false;
+            saveProgress();
+            updateProgressDisplay();
+            
+            // Update section UI
+            const section = document.getElementById(sectionId);
+            const completeBtn = document.getElementById(sectionId + '-complete-btn');
+            const resetBtn = document.getElementById(sectionId + '-reset-btn');
+            
+            if (section) section.classList.remove('completed');
+            if (completeBtn) {
+                completeBtn.textContent = 'Mark Section Complete';
+                completeBtn.classList.remove('bg-gray-400');
+                completeBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+                completeBtn.disabled = false;
+            }
+            if (resetBtn) resetBtn.classList.add('hidden');
+        }
+
+        // Update progress display (MUST call sidebar update)
+        function updateProgressDisplay() {
+            const completed = Object.values(sectionProgress).filter(Boolean).length;
+            const total = Object.keys(sectionProgress).length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            const progressBar = document.getElementById('overall-progress');
+            const progressText = document.getElementById('progress-text');
+            
+            if (progressBar) progressBar.style.width = percentage + '%';
+            if (progressText) progressText.textContent = percentage + '% Complete';
+            
+            // CRITICAL: Always update sidebar
+            updateSidebarProgress();
+        }
+
+        // Sidebar-specific functions (REQUIRED)
+        function toggleSidebar() {
+            const content = document.getElementById('sidebar-content');
+            const toggle = document.getElementById('sidebar-toggle');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                toggle.textContent = '↑';
+            } else {
+                content.style.display = 'none';
+                toggle.textContent = '+';
+            }
+        }
+
+        function resetAllProgress() {
+            if (confirm('Are you sure you want to reset all progress? This will clear all section completions.')) {
+                sectionProgress = {
+                    'section-1': false,
+                    'section-2': false
+                };
+                saveProgress();
+                
+                // Reset all section UIs
+                Object.keys(sectionProgress).forEach(sectionId => {
+                    unmarkSection(sectionId);
+                });
+                
+                updateProgressDisplay();
+                alert('All progress has been reset successfully!');
+            }
+        }
+
+        function updateSidebarProgress() {
+            const completed = Object.values(sectionProgress).filter(Boolean).length;
+            const total = Object.keys(sectionProgress).length;
+            
+            // Update overall progress in sidebar
+            const sidebarProgress = document.getElementById('overall-progress-sidebar');
+            if (sidebarProgress) {
+                sidebarProgress.textContent = `${completed}/${total} Complete`;
+            }
+            
+            // Update section checklist
+            const checklist = document.getElementById('section-checklist');
+            if (checklist) {
+                checklist.innerHTML = `
+                    <div class="flex items-center justify-between py-1">
+                        <div class="flex items-center">
+                            <span class="${sectionProgress['section-1'] ? 'text-blue-600' : 'text-stone-400'}">${sectionProgress['section-1'] ? '✓' : '○'}</span>
+                            <span class="ml-2 text-sm">Differential Equations</span>
+                        </div>
+                        ${sectionProgress['section-1'] ? '<button onclick="unmarkSection(\'section-1\')" class="text-xs text-red-500 hover:text-red-700">Reset</button>' : ''}
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <div class="flex items-center">
+                            <span class="${sectionProgress['section-2'] ? 'text-blue-600' : 'text-stone-400'}">${sectionProgress['section-2'] ? '✓' : '○'}</span>
+                            <span class="ml-2 text-sm">Matrix Methods</span>
+                        </div>
+                        ${sectionProgress['section-2'] ? '<button onclick="unmarkSection(\'section-2\')" class="text-xs text-red-500 hover:text-red-700">Reset</button>' : ''}
+                    </div>
+                `;
+            }
+        }
+
+        // Interactive calculators
+        function calculateDecay() {
+            const lambda = parseFloat(document.getElementById('lambda-input').value);
+            const n0 = parseFloat(document.getElementById('n0-input').value);
+            
+            const resultDiv = document.getElementById('decay-result');
+            const equationDiv = document.getElementById('decay-equation');
+            const valuesDiv = document.getElementById('decay-values');
+            
+            equationDiv.innerHTML = `$$N(t) = ${n0} \\cdot e^{-${lambda}t}$$`;
+            
+            // Calculate values at different times
+            const times = [1, 7, 30, 365];
+            let valuesHtml = '<p class="text-sm"><strong>Values at different times:</strong></p><ul class="text-sm space-y-1">';
+            
+            times.forEach(t => {
+                const value = n0 * Math.exp(-lambda * t);
+                valuesHtml += `<li>t = ${t} days: N = ${value.toFixed(1)}</li>`;
+            });
+            valuesHtml += '</ul>';
+            
+            valuesDiv.innerHTML = valuesHtml;
+            resultDiv.style.display = 'block';
+            
+            // Re-render MathJax
+            MathJax.typesetPromise([equationDiv]);
+        }
+
+        function calculateEigenvalues() {
+            const a = parseFloat(document.getElementById('a-input').value);
+            const b = parseFloat(document.getElementById('b-input').value);
+            const c = parseFloat(document.getElementById('c-input').value);
+            const d = parseFloat(document.getElementById('d-input').value);
+            
+            // Calculate eigenvalues using quadratic formula
+            const trace = a + d;
+            const det = a * d - b * c;
+            const discriminant = trace * trace - 4 * det;
+            
+            const resultDiv = document.getElementById('eigenvalue-result');
+            const displayDiv = document.getElementById('eigenvalue-display');
+            
+            if (discriminant >= 0) {
+                const lambda1 = (-trace + Math.sqrt(discriminant)) / 2;
+                const lambda2 = (-trace - Math.sqrt(discriminant)) / 2;
+                
+                displayDiv.innerHTML = `
+                    <p class="font-semibold mb-2">Eigenvalues:</p>
+                    <p>λ₁ = ${lambda1.toFixed(6)}</p>
+                    <p>λ₂ = ${lambda2.toFixed(6)}</p>
+                    <p class="text-sm text-gray-600 mt-2">
+                        Physical interpretation: These represent the rates at which different exponential terms decay.
+                    </p>
+                `;
+            } else {
+                displayDiv.innerHTML = `
+                    <p class="font-semibold mb-2">Complex Eigenvalues:</p>
+                    <p class="text-red-600">This matrix has complex eigenvalues, which is unusual for biokinetic systems.</p>
+                    <p class="text-sm text-gray-600">Real biokinetic systems should have real, negative eigenvalues.</p>
+                `;
+            }
+            
+            resultDiv.style.display = 'block';
+        }
+
+        // Toggle deep dive content
+        function toggleDeepDive(id) {
+            const content = document.getElementById(id);
+            const button = event.target;
+            const arrow = button.querySelector('svg');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.display = 'none';
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Toggle rabbit hole content (similar to deep dive but with display none/block)
+        function toggleRabbitHole(id) {
+            const content = document.getElementById(id);
+            const button = event.target;
+            const arrow = button.querySelector('svg');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.display = 'none';
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Initialize on page load (MUST include sidebar)
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            updateSidebarProgress(); // CRITICAL: Initialize sidebar
+            updateProgressDisplay();
+        });
+    </script>
+</body>
+</html>

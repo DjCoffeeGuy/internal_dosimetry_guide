@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -71,94 +71,111 @@
             flex-shrink: 0 !important;
         }
         
+        /* Fix sticky positioning */
+        #progress-sidebar {
+            position: sticky !important;
+            top: 10rem !important; /* Account for progress bar + header height */
+            z-index: 5;
+        }
+        
+        /* Ensure proper container height for sticky */
+        html, body {
+            height: auto;
+        }
+        
+        main {
+            min-height: 100vh;
+        }
+        
         /* Progress tracking styles */
         .progress-bar {
-            background: linear-gradient(to right, #10b981, #06b6d4, #3b82f6, #8b5cf6, #ef4444);
+            background: linear-gradient(to right, #4f46e5, #6366f1);
             transition: width 0.3s ease;
         }
         .progress-section {
             transition: all 0.3s ease;
         }
         .progress-section.completed {
-            border-left-color: #7c3aed;
+            border-left-color: #4f46e5;
             background-color: #f3e8ff;
+        }
+
+        /* Simple sidebar sticky positioning like Unit 2 */
+        #progress-sidebar {
+            position: sticky;
+            top: 1rem;
+            z-index: 5;
         }
     </style>
 </head>
 <body class="text-stone-800">
 
-    <!-- Progress Tracker -->
-    <div class="bg-white border-b border-stone-200 sticky top-0 z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-4">
-                    <span class="text-sm font-medium text-stone-600">Module 4 Progress:</span>
-                    <div class="w-32 bg-stone-200 rounded-full h-2">
-                        <div id="overall-progress" class="progress-bar h-2 rounded-full" style="width: 0%"></div>
-                    </div>
-                    <span id="progress-text" class="text-sm text-stone-600">0% Complete</span>
-                </div>
-                <button onclick="resetProgress()" class="text-xs text-red-600 hover:text-red-700 font-medium">
-                    Reset Progress
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <header class="bg-white shadow-md sticky top-8 z-10">
+    <header class="bg-white shadow-sm border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-4">
+            <div class="flex items-center justify-between py-4">
                 <div class="flex items-center space-x-4">
-                    <div class="flex items-center space-x-2 text-sm text-stone-500">
-                        <a href="index.html" class="hover:text-purple-600 font-medium">Learning Hub</a>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        <a href="foundations.html" class="hover:text-purple-600 font-medium">Module 1</a>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        <a href="bioassay.html" class="hover:text-purple-600 font-medium">Module 2</a>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        <a href="intake-assessment.html" class="hover:text-purple-600 font-medium">Module 3</a>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        <span class="text-purple-600 font-medium">Module 4: Dose Calculation</span>
-                    </div>
+                    <a href="index.html" class="text-stone-600 hover:text-stone-800 font-medium text-sm">
+                        ← Back to Modules
+                    </a>
+                    <div class="text-stone-400">|</div>
+                    <h1 class="text-xl font-bold text-stone-800">Module 4: Dose Calculation</h1>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-stone-600 text-sm font-medium">Course Complete!</span>
+                    <div class="bg-stone-100 rounded-full px-3 py-1">
+                        <span id="progress-text" class="text-stone-700 text-sm font-medium">0% Complete</span>
+                    </div>
+                    <button onclick="openFeedbackAdminDashboard()" class="text-stone-400 hover:text-blue-600 text-sm font-medium" title="Feedback Admin">
+                        ⚙️ Admin
+                    </button>
                 </div>
             </div>
-            <div class="border-t border-stone-200 pt-4">
-                <h1 class="text-3xl font-bold text-stone-900 mb-2">Module 4: Dose Calculation - From Intake to Dose</h1>
-                <p class="text-stone-600 mb-4">Complete the internal dosimetry process: converting intake estimates into regulatory-compliant dose assessments</p>
+            <div class="pb-4">
+                <div class="bg-stone-200 rounded-full h-2">
+                    <div id="overall-progress" class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
             </div>
         </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex gap-8">
             <!-- Main Content -->
+            <div class="flex-1">
             
             <!-- Module Introduction -->
-            <div class="mb-8 p-6 bg-gradient-to-r from-purple-50 to-violet-50 rounded-lg border-l-4 border-purple-400">
-                <h2 class="text-2xl font-bold mb-4 text-purple-800">🎯 Module 4 Learning Objectives</h2>
+            <div class="mb-8 p-6 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg border-l-4 border-indigo-400">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-800">🎯 Module 4 Learning Objectives</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div class="space-y-2">
-                        <h3 class="font-semibold text-purple-800">By the end of this module, you will:</h3>
-                        <ul class="text-purple-700 text-sm space-y-1">
+                        <h3 class="font-semibold text-indigo-800">By the end of this module, you will:</h3>
+                        <ul class="text-indigo-700 text-sm space-y-1">
                             <li>✓ Understand dose coefficient derivation from biokinetic models</li>
                             <li>✓ Master dose calculation principles and regulatory compliance</li>
                             <li>✓ Apply uncertainty analysis and sensitivity studies</li>
                             <li>✓ Use software tools and computational methods effectively</li>
                         </ul>
                     </div>
-                    <div class="bg-white p-4 rounded-lg border border-purple-200">
-                        <h3 class="font-bold text-purple-800 mb-2">🎯 Final Step</h3>
-                        <p class="text-sm text-purple-600">This module completes the journey from measurement to dose - the ultimate goal of internal dosimetry.</p>
+                    <div class="bg-white p-4 rounded-lg border border-indigo-200">
+                        <h3 class="font-bold text-indigo-800 mb-2">🎯 Final Step</h3>
+                        <p class="text-sm text-indigo-600">This module completes the journey from measurement to dose - the ultimate goal of internal dosimetry.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-indigo-200">
+                        <h3 class="font-bold text-indigo-800 mb-2">🔄 Progressive Discovery</h3>
+                        <p class="text-sm text-indigo-600 mb-3">This module uses progressive disclosure - start with foundations, then dive as deep as you want!</p>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-start space-x-2">
+                                <span class="text-indigo-700 font-semibold min-w-fit">📖 Main Content:</span>
+                                <span class="text-stone-600">Essential concepts for all health physics professionals</span>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-blue-700 font-semibold min-w-fit">🔍 Deep Dives:</span>
+                                <span class="text-stone-600">Coefficient derivation and uncertainty analysis for advanced practitioners</span>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-indigo-700 font-semibold min-w-fit">🐰 Rabbit Holes:</span>
+                                <span class="text-stone-600">Advanced computational methods and research applications for researchers</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -228,7 +245,7 @@
 
                         <div class="border border-stone-200 rounded-lg mb-4">
                             <button class="collapse-btn w-full text-left p-4 hover:bg-stone-50" onclick="toggleCollapse('deep-dive-coefficients')">
-                                <span class="font-semibold">🔬 Deep Dive: Step-by-Step Coefficient Derivation</span>
+                                <span class="font-semibold">� Deep Dive: Step-by-Step Coefficient Derivation</span>
                                 <span class="float-right">▼</span>
                             </button>
                             <div id="deep-dive-coefficients" class="collapse-content hidden p-4 border-t border-stone-200">
@@ -302,9 +319,9 @@
                                     AMAD affects initial deposition pattern in respiratory tract and subsequent clearance pathways.
                                 </p>
                             </div>
-                            <div class="bg-purple-50 p-4 rounded border border-purple-200">
-                                <h4 class="font-semibold text-purple-700">Age/Gender</h4>
-                                <p class="text-sm text-purple-600 mt-2">
+                            <div class="bg-indigo-50 p-4 rounded border border-indigo-200">
+                                <h4 class="font-semibold text-indigo-700">Age/Gender</h4>
+                                <p class="text-sm text-indigo-600 mt-2">
                                     Different dose coefficients available for adults, children, and sometimes gender-specific values.
                                 </p>
                             </div>
@@ -399,7 +416,7 @@
 
                         <div class="border border-stone-200 rounded-lg mb-4">
                             <button class="collapse-btn w-full text-left p-4 hover:bg-stone-50" onclick="toggleCollapse('deep-dive-decisions')">
-                                <span class="font-semibold">🔬 Deep Dive: Decision-Making Framework</span>
+                                <span class="font-semibold">� Deep Dive: Decision-Making Framework</span>
                                 <span class="float-right">▼</span>
                             </button>
                             <div id="deep-dive-decisions" class="collapse-content hidden p-4 border-t border-stone-200">
@@ -538,7 +555,7 @@
 
                         <div class="border border-stone-200 rounded-lg mb-4">
                             <button class="collapse-btn w-full text-left p-4 hover:bg-stone-50" onclick="toggleCollapse('deep-dive-sensitivity')">
-                                <span class="font-semibold">🔬 Deep Dive: Sensitivity Analysis Example</span>
+                                <span class="font-semibold">� Deep Dive: Sensitivity Analysis Example</span>
                                 <span class="float-right">▼</span>
                             </button>
                             <div id="deep-dive-sensitivity" class="collapse-content hidden p-4 border-t border-stone-200">
@@ -582,9 +599,9 @@
                 </section>
 
                 <!-- Knowledge Check Quiz -->
-                <section id="knowledge-check" class="mb-8 p-6 bg-gradient-to-r from-purple-50 to-violet-50 rounded-lg border border-purple-200 relative">
-                    <h2 class="text-2xl font-bold mb-4 text-purple-800">🧠 Knowledge Check</h2>
-                    <p class="text-purple-700 mb-6">Test your understanding of dose calculation concepts - this is the capstone assessment!</p>
+                <section id="knowledge-check" class="mb-8 p-6 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg border border-indigo-200 relative">
+                    <h2 class="text-2xl font-bold mb-4 text-indigo-800">🧠 Knowledge Check</h2>
+                    <p class="text-indigo-700 mb-6">Test your understanding of dose calculation concepts - this is the capstone assessment!</p>
                     
                     <div id="quiz-container">
                         <!-- Quiz Question 1 -->
@@ -690,9 +707,9 @@
                             </button>
                         </div>
                         <div class="flex space-x-2">
-                            <span id="question-indicator" class="px-3 py-1 bg-purple-100 text-purple-800 rounded text-sm">Question 1 of 4</span>
+                            <span id="question-indicator" class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded text-sm">Question 1 of 4</span>
                         </div>
-                        <button id="next-question" class="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600 transition-colors">
+                        <button id="next-question" class="px-4 py-2 bg-indigo-500 text-white rounded hover:bg-indigo-600 transition-colors">
                             Next Question
                         </button>
                     </div>
@@ -700,15 +717,48 @@
                     <!-- Quiz feedback buttons (corner position) -->
                     <div class="absolute -bottom-4 right-4 flex gap-2">
                         <button onclick="openFeedbackModal('knowledge-check', 'Module 4: Dose Calculation', 'content-suggestion')" 
-                                class="flex items-center gap-1 px-2 py-1 bg-purple-100 hover:bg-purple-200 rounded text-xs border border-purple-300 transition-colors">
+                                class="flex items-center gap-1 px-2 py-1 bg-indigo-100 hover:bg-indigo-200 rounded text-xs border border-indigo-300 transition-colors">
                             💡 Content Suggestion
                         </button>
                         <button onclick="openFeedbackModal('knowledge-check', 'Module 4: Dose Calculation', 'technical-issue')" 
-                                class="flex items-center gap-1 px-2 py-1 bg-purple-100 hover:bg-purple-200 rounded text-xs border border-purple-300 transition-colors">
+                                class="flex items-center gap-1 px-2 py-1 bg-indigo-100 hover:bg-indigo-200 rounded text-xs border border-indigo-300 transition-colors">
                             🐛 Technical Issue
                         </button>
                     </div>
                 </section>
+                
+            </div>
+
+            <!-- Progress Tracking Sidebar -->
+            <div class="w-80">
+                <div id="progress-sidebar" class="bg-white rounded-lg shadow-sm border border-stone-200 p-4">
+                    <button onclick="toggleSidebar()" class="w-full flex items-center justify-between text-left font-semibold text-stone-700 mb-4">
+                        <span>📊 Progress Tracker</span>
+                        <span id="sidebar-toggle">−</span>
+                    </button>
+                    
+                    <div id="sidebar-content">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-stone-600">Overall Progress:</span>
+                                <span id="overall-progress-sidebar" class="text-sm font-semibold text-blue-600">0/4 Complete</span>
+                            </div>
+                            
+                            <div class="space-y-2" id="section-checklist">
+                                <!-- Dynamic content populated by updateSidebarProgress() -->
+                            </div>
+                            
+                            <div class="pt-3 border-t border-stone-200">
+                                <button onclick="resetAllProgress()" class="w-full px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-colors">
+                                    Reset All Progress
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
     </main>
 
     <script>
@@ -750,11 +800,9 @@
             
             // Animate status indicator
             const status = document.getElementById(sectionId + '-status');
-            status.innerHTML = '<svg class="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
-            status.style.backgroundColor = '#7c3aed';
-            status.style.borderColor = '#7c3aed';
-            
-            // Update button states
+                        status.innerHTML = '<svg class="w-4 h-4 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                        status.style.backgroundColor = '#4f46e5';
+                        status.style.borderColor = '#4f46e5';            // Update button states
             const completeBtn = document.getElementById(sectionId + '-complete-btn');
             const resetBtn = document.getElementById(sectionId + '-reset-btn');
             
@@ -971,9 +1019,9 @@
                 if (sectionProgress[sectionId]) {
                     if (section) section.classList.add('completed');
                     if (status) {
-                        status.innerHTML = '<svg class="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
-                        status.style.backgroundColor = '#7c3aed';
-                        status.style.borderColor = '#7c3aed';
+                        status.innerHTML = '<svg class="w-4 h-4 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+                        status.style.backgroundColor = '#4f46e5';
+                        status.style.borderColor = '#4f46e5';
                     }
                     if (completeBtn) {
                         completeBtn.classList.add('bg-stone-400', 'cursor-not-allowed');

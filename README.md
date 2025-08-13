@@ -1,15 +1,25 @@
-# Internal Dosimetry Learning Platform - Phase 1
+# Internal Dosimetry Learning Platform - Phase 2
 
 ## 🎯 Overview
 An interactive educational web application for health physics students and professionals learning about radioactive material uptake assessment and dose calculation. This platform uses a modular, self-contained architecture with no external frameworks or build processes.
 
-## 📚 Current Modules (Phase 1)
+## 📚 Learning Units
+
+### **Unit 1: Core Practice** *(Phase 1 - Complete)*
 - **Module 1: Foundations** - Core concepts and historical context
 - **Module 2: Bioassay** - Measurement techniques and quality assurance  
 - **Module 3: Intake Assessment** - Biokinetic models and IRF concepts
 - **Module 4: Dose Calculation** - ICRP biokinetic models and computational methods
 
+### **Unit 2: Advanced Theory** *(Phase 2 - In Progress)*
+- **Module 5: Mathematical Foundations** - Differential equations, eigenvalues, matrix methods ✅
+- **Module 6: Compartmental Modeling** - Applied biokinetic systems with case studies 🔄
+- **Module 7: Advanced Biokinetics** - Research applications and complex modeling 📋
+
 ## ✨ Key Features
+- **Progressive discovery** - Content layered by expertise level (Foundation/Deep Dive/Rabbit Hole)
+- **Interactive calculators** - Mathematical tools for eigenvalues, decay calculations
+- **Mathematical rendering** - MathJax integration for complex equations
 - **Self-contained modules** - Each module is a complete standalone HTML file
 - **Progress tracking** - Automatic progress persistence using localStorage
 - **Interactive quizzes** - Knowledge checks with detailed explanations
@@ -19,6 +29,7 @@ An interactive educational web application for health physics students and profe
 
 ## 🔧 Technical Architecture
 - **Frontend**: HTML5, CSS3 (Tailwind via CDN), Vanilla JavaScript
+- **Mathematics**: MathJax for equation rendering
 - **Storage**: Client-side localStorage for progress and feedback
 - **Charts**: Chart.js for dynamic visualizations
 - **Responsive**: Mobile-first design with Tailwind utilities

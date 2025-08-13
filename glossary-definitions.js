@@ -135,6 +135,63 @@ const GLOSSARY_DEFINITIONS = {
         category: 'modeling',
         relatedTerms: ['biokinetic-model', 'biokinetic-models', 'intake'],
         references: 'ICRP Publication 78 (1997)'
+    },
+
+    // Mathematical Foundation Terms (Unit 2)
+    'differential-equation': {
+        term: 'Differential Equation',
+        definition: 'A mathematical equation that relates a function to its derivatives, expressing how a quantity changes with respect to another variable (typically time). In internal dosimetry, used to model radioactive decay and biological elimination processes in compartmental systems.',
+        category: 'mathematical',
+        relatedTerms: ['compartment', 'rate-constant', 'biokinetic-models'],
+        references: 'Mathematical foundation for ICRP biokinetic models'
+    },
+
+    'eigenvalue': {
+        term: 'Eigenvalue',
+        definition: 'A scalar value λ such that for a square matrix A and non-zero vector v, the equation Av = λv holds. In compartmental analysis, eigenvalues represent the characteristic rates of exponential processes in multi-compartment biokinetic systems.',
+        category: 'mathematical',
+        relatedTerms: ['eigenvector', 'compartment', 'matrix-methods'],
+        references: 'Mathematical foundation for biokinetic modeling'
+    },
+
+    'eigenvector': {
+        term: 'Eigenvector',
+        definition: 'A non-zero vector v that, when multiplied by a square matrix A, yields a scalar multiple of itself (Av = λv). In biokinetic modeling, eigenvectors determine the relative proportions of material in different compartments for each exponential component.',
+        category: 'mathematical',
+        relatedTerms: ['eigenvalue', 'compartment', 'matrix-methods'],
+        references: 'Mathematical foundation for biokinetic modeling'
+    },
+
+    'compartment': {
+        term: 'Compartment',
+        definition: 'A conceptual volume in biokinetic modeling representing an organ, tissue, or body region where radioactive material is assumed to be uniformly distributed and behaves according to first-order kinetics. Material transfers between compartments at rates characterized by transfer coefficients.',
+        category: 'biokinetic',
+        relatedTerms: ['biokinetic-models', 'rate-constant', 'retention-function'],
+        references: 'ICRP Publication 67 (1993)'
+    },
+
+    'rate-constant': {
+        term: 'Rate Constant',
+        definition: 'A parameter in biokinetic models representing the probability per unit time that radioactive material will be removed from a compartment (through biological elimination or radioactive decay). Usually expressed with units of inverse time (e.g., day⁻¹).',
+        category: 'biokinetic',
+        relatedTerms: ['compartment', 'biokinetic-models', 'half-time'],
+        references: 'ICRP Publication 67 (1993)'
+    },
+
+    'matrix-methods': {
+        term: 'Matrix Methods',
+        definition: 'Mathematical techniques using matrices and linear algebra to solve systems of linear differential equations that describe multi-compartment biokinetic models. Solutions involve eigenvalue decomposition and matrix exponentials.',
+        category: 'mathematical',
+        relatedTerms: ['eigenvalue', 'eigenvector', 'compartment', 'differential-equation'],
+        references: 'Mathematical foundation for biokinetic modeling'
+    },
+
+    'half-time': {
+        term: 'Half-time',
+        definition: 'The time required for half of the radioactive material in a compartment to be removed through biological processes alone (biological half-time) or through the combination of biological elimination and radioactive decay (effective half-time).',
+        category: 'biokinetic',
+        relatedTerms: ['rate-constant', 'compartment', 'biokinetic-models'],
+        references: 'ICRP Publication 67 (1993)'
     }
 };
 
